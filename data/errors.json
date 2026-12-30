@@ -1,0 +1,230 @@
+[
+  {
+    "id": "python-nameerror",
+    "language": "python",
+    "title": "NameError",
+    "strong_terms": ["nameerror"],
+    "detail_terms": ["name '", "name \""],
+    "meaning": "Python reached a name it does not recognize. It has no value stored under that name, so it cannot continue.",
+    "causes": [
+      "The variable was used before it was assigned a value.",
+      "The name is spelled or capitalized differently from where it was created.",
+      "The variable was created inside a function and is not available outside that function."
+    ],
+    "fixes": [
+      "Compare the name in the error with the name where you created the variable; spelling and capitalization must match exactly.",
+      "Assign a value before reading the variable, for example: score = 10 before print(score).",
+      "If the value is created inside a function, return it from the function or pass it in as an argument."
+    ],
+    "prevention": [
+      "Choose clear variable names and use the same spelling everywhere.",
+      "Create a variable before you try to use it.",
+      "Keep related setup lines close together so the order is easy to follow."
+    ]
+  },
+  {
+    "id": "python-indentationerror",
+    "language": "python",
+    "title": "IndentationError",
+    "strong_terms": ["indentationerror"],
+    "detail_terms": [
+      "unexpected indent",
+      "expected an indented block",
+      "unindent does not match",
+      "inconsistent use of tabs",
+      "inconsistent use of spaces"
+    ],
+    "meaning": "Python uses indentation to show which lines belong together. One or more lines are indented in a way Python cannot understand.",
+    "causes": [
+      "A line after a colon (such as an if, for, or def line) is missing indentation.",
+      "A line has extra spaces at the start, so it does not line up with the block around it.",
+      "Tabs and spaces are mixed, even if they look the same on screen."
+    ],
+    "fixes": [
+      "Look at the line number in the error and compare its indentation with the lines directly above and below it.",
+      "Add or remove spaces until every line in the same block starts in the same column.",
+      "Replace tabs with four spaces, or configure your editor to insert spaces when you press Tab."
+    ],
+    "prevention": [
+      "Use one indentation style throughout the file; four spaces per level is the usual Python style.",
+      "Let your code editor handle indentation instead of typing spaces by hand.",
+      "Check that every line ending with a colon is followed by an indented block."
+    ]
+  },
+  {
+    "id": "python-syntaxerror",
+    "language": "python",
+    "title": "SyntaxError",
+    "strong_terms": ["syntaxerror"],
+    "detail_terms": [
+      "invalid syntax",
+      "expected ':'",
+      "unterminated string",
+      "unexpected eof",
+      "unmatched ')'",
+      "was never closed"
+    ],
+    "meaning": "Python could not understand the grammar of your code. Something is written in a form Python does not allow, so it stops before running the program.",
+    "causes": [
+      "A punctuation mark is missing or extra, such as a colon, closing parenthesis, or quotation mark.",
+      "A string is not closed before the end of the line.",
+      "A keyword or expression is misspelled or used in the wrong order."
+    ],
+    "fixes": [
+      "Open the file at the line number shown in the error and check the punctuation on that line.",
+      "If that line looks correct, inspect the line just before it; an unclosed bracket or quote often causes an error on the next line.",
+      "Fix one problem, save the file, and run it again because one syntax error can hide others."
+    ],
+    "prevention": [
+      "Write code in small pieces and run it often so syntax mistakes are easy to find.",
+      "Use an editor with bracket matching and syntax highlighting.",
+      "Make sure every opening bracket or quotation mark has a matching closing one."
+    ]
+  },
+  {
+    "id": "python-typeerror",
+    "language": "python",
+    "title": "TypeError",
+    "strong_terms": ["typeerror"],
+    "detail_terms": [
+      "unsupported operand type",
+      "can only concatenate",
+      "not supported between instances",
+      "object is not callable",
+      "object is not subscriptable",
+      "object is not iterable",
+      "positional argument"
+    ],
+    "meaning": "Python received a value of the wrong type for an operation. For example, it cannot add a number to text or call something that is not a function.",
+    "causes": [
+      "You combined incompatible types, such as adding a string to an integer.",
+      "A function received the wrong number of arguments.",
+      "You used parentheses or square brackets on a value that does not support them."
+    ],
+    "fixes": [
+      "Read the values named in the error and check their types with type(value) or print(value).",
+      "Convert values to a compatible type before using them, for example: str(age) or int(text).",
+      "Check function calls for the expected number of arguments, and check that the name you call is really a function."
+    ],
+    "prevention": [
+      "Keep track of what type each variable holds, especially when input() or user data is involved.",
+      "Convert input as soon as you receive it, such as age = int(input(...)).",
+      "Give functions clear names and check how many arguments they expect before calling them."
+    ]
+  },
+  {
+    "id": "python-indexerror",
+    "language": "python",
+    "title": "IndexError",
+    "strong_terms": ["indexerror"],
+    "detail_terms": [
+      "index out of range",
+      "pop from empty"
+    ],
+    "meaning": "Python tried to reach an item at a position that does not exist in a list, string, tuple, or similar sequence.",
+    "causes": [
+      "The index is equal to or larger than the number of items in the sequence.",
+      "The sequence is empty, so even index 0 does not exist.",
+      "An off-by-one mistake, such as using the length as an index instead of length minus one."
+    ],
+    "fixes": [
+      "Print the sequence and len(sequence) before the failing line to see how many items it contains.",
+      "Use an index between 0 and len(sequence) - 1, or use a negative index only when you mean to count from the end.",
+      "If the sequence can be empty, check it first or loop over it directly with for item in sequence."
+    ],
+    "prevention": [
+      "Remember that Python indexes start at 0, so the last valid index is len(sequence) - 1.",
+      "Prefer looping directly over items when you do not need the index.",
+      "Check that user input or file data actually added the items you expected before indexing."
+    ]
+  },
+  {
+    "id": "python-zerodivisionerror",
+    "language": "python",
+    "title": "ZeroDivisionError",
+    "strong_terms": ["zerodivisionerror"],
+    "detail_terms": [
+      "division by zero",
+      "modulo by zero"
+    ],
+    "meaning": "Python cannot divide a number by zero, and it cannot find the remainder after dividing by zero.",
+    "causes": [
+      "The divisor is exactly 0, either written directly or produced by a calculation.",
+      "A variable meant to hold a count or total is still 0 when it is used as the divisor.",
+      "User input was converted to a number without checking whether it could be zero."
+    ],
+    "fixes": [
+      "Find the division or modulo (%) operation named in the error and print the divisor just before it.",
+      "Check the divisor before dividing, for example: if count > 0: average = total / count.",
+      "Decide what should happen when the divisor is zero, such as showing a message or skipping the calculation."
+    ],
+    "prevention": [
+      "Validate numbers from users, files, or other calculations before using them as divisors.",
+      "Use a clear default or guard clause when a count might be zero.",
+      "Keep division and modulo operations close to the check that makes them safe."
+    ]
+  },
+  {
+    "id": "javascript-referenceerror",
+    "language": "javascript",
+    "title": "ReferenceError",
+    "strong_terms": ["referenceerror"],
+    "detail_terms": [
+      "is not defined",
+      "before initialization",
+      "can't find variable"
+    ],
+    "meaning": "JavaScript tried to use a name that does not exist in the current scope. The variable or function may not be declared yet, or the name may be misspelled.",
+    "causes": [
+      "The variable or function was used before it was declared.",
+      "The name is spelled or capitalized differently from its declaration; JavaScript is case-sensitive.",
+      "The value only exists inside another function or block and cannot be reached from where it is used."
+    ],
+    "fixes": [
+      "Compare the name on the error line with the name where the value was declared.",
+      "Declare the value before using it, for example: const score = 10; before console.log(score);",
+      "If the value comes from another function or block, return it or move the declaration to a place where it can be reached."
+    ],
+    "prevention": [
+      "Declare each variable with const or let before you use it.",
+      "Keep names consistent; score and Score are different names in JavaScript.",
+      "Keep variables in the smallest scope where they are needed, and return values that other code needs."
+    ]
+  },
+  {
+    "id": "javascript-typeerror",
+    "language": "javascript",
+    "title": "TypeError",
+    "strong_terms": ["typeerror"],
+    "detail_terms": [
+      "cannot read properties of undefined",
+      "cannot read properties of null",
+      "cannot read property",
+      "cannot set properties of undefined",
+      "cannot set properties of null",
+      "cannot set property",
+      "is not a function",
+      "is not iterable",
+      "cannot destructure property",
+      "undefined is not an object",
+      "null is not an object",
+      "is not a constructor"
+    ],
+    "meaning": "JavaScript tried to perform an operation on a value of the wrong type. A common example is reading a property from undefined or null, or calling something that is not a function.",
+    "causes": [
+      "You tried to read or set a property on undefined or null, often because an object, array item, or page element was not found.",
+      "You called a value like a function when it is not a function, or used a value in a way its type does not support.",
+      "Data has not arrived yet, or a function returned nothing (undefined) when you expected an object or value."
+    ],
+    "fixes": [
+      "Look at the value just before the property or call named in the error; log it with console.log(value) to see whether it is undefined, null, or another type.",
+      "Find out why the value is missing: check the spelling of property names, array indexes, and ids used to find page elements.",
+      "Only access the property or call the function after confirming the value exists, or return a useful value from the function that produced it."
+    ],
+    "prevention": [
+      "Check that objects, arrays, and page elements exist before using their properties.",
+      "Make functions return a value on every path where the caller expects one.",
+      "Use console.log or breakpoints to inspect values as they move through your code."
+    ]
+  }
+]

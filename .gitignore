@@ -1,0 +1,12 @@
+# Virtual environment (can be recreated with requirements.txt)
+.venv/
+
+# Python cache files created automatically when code runs
+__pycache__/
+*.pyc
+
+# Test cache
+.pytest_cache/
+
+# Local secrets such as future AI API keys
+.env
