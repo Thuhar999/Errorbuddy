@@ -1,14 +1,15 @@
+
 /* ==========================================================================
    Error Buddy styles
-   A light, friendly theme with blue and purple accents.
-   Sections: 1. Tokens  2. Base  3. Header/hero  4. Form  5. Result  6. Responsive
+   Light theme with blue and purple accents.
+   Includes enhanced Gemini AI explanation styling.
    ========================================================================== */
 
 /* 1. Design tokens -------------------------------------------------------- */
+
 :root {
   color-scheme: light;
 
-  /* Core colors */
   --color-bg: #f5f7ff;
   --color-surface: #ffffff;
   --color-text: #17203a;
@@ -16,39 +17,44 @@
   --color-border: #dce4f2;
   --color-border-strong: #bdc9df;
 
-  /* Blue and purple accents */
   --color-blue: #2563eb;
   --color-blue-dark: #1d4ed8;
   --color-blue-soft: #eef4ff;
+
   --color-purple: #6d28d9;
   --color-purple-dark: #5b21b6;
   --color-purple-soft: #f5f0ff;
+
   --gradient-brand: linear-gradient(135deg, #2563eb 0%, #6d28d9 100%);
 
-  /* Feedback colors */
   --color-error: #b42318;
   --color-error-soft: #fef3f2;
   --color-error-border: #fecdca;
+
   --color-preview-text: #5e430d;
   --color-preview-bg: #fffaf0;
   --color-preview-border: #efd9a7;
   --color-preview-icon: #a15c07;
 
-  /* Shape and depth */
   --radius-card: 1.5rem;
   --radius-control: 0.9rem;
-  --shadow-card: 0 22px 50px -28px rgba(31, 56, 130, 0.32),
+
+  --shadow-card:
+    0 22px 50px -28px rgba(31, 56, 130, 0.32),
     0 2px 8px rgba(23, 32, 58, 0.04);
+
   --shadow-button: 0 14px 26px -14px rgba(67, 56, 202, 0.7);
 
-  /* Typography */
-  --font-sans: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont,
-    "Helvetica Neue", Arial, sans-serif;
-  --font-mono: "Cascadia Code", "SFMono-Regular", Consolas, "Liberation Mono",
-    Menlo, monospace;
+  --font-sans: "Segoe UI", system-ui, -apple-system,
+    BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+
+  --font-mono: "Cascadia Code", "SFMono-Regular",
+    Consolas, "Liberation Mono", Menlo, monospace;
 }
 
+
 /* 2. Base ----------------------------------------------------------------- */
+
 *,
 *::before,
 *::after {
@@ -59,7 +65,6 @@
   display: none !important;
 }
 
-/* Text that is only for screen readers, such as loading announcements. */
 .sr-only {
   position: absolute;
   width: 1px;
@@ -79,14 +84,31 @@ html {
 body {
   margin: 0;
   min-height: 100vh;
+
   font-family: var(--font-sans);
   font-size: 1rem;
   line-height: 1.6;
+
   color: var(--color-text);
+
   background:
-    radial-gradient(60rem 34rem at 6% -8%, rgba(37, 99, 235, 0.14), transparent 65%),
-    radial-gradient(52rem 32rem at 100% 0%, rgba(109, 40, 217, 0.13), transparent 65%),
-    linear-gradient(180deg, #f9fbff 0%, var(--color-bg) 48%, #f8f6ff 100%);
+    radial-gradient(
+      60rem 34rem at 6% -8%,
+      rgba(37, 99, 235, 0.14),
+      transparent 65%
+    ),
+    radial-gradient(
+      52rem 32rem at 100% 0%,
+      rgba(109, 40, 217, 0.13),
+      transparent 65%
+    ),
+    linear-gradient(
+      180deg,
+      #f9fbff 0%,
+      var(--color-bg) 48%,
+      #f8f6ff 100%
+    );
+
   -webkit-font-smoothing: antialiased;
 }
 
@@ -100,12 +122,17 @@ body {
   top: -5rem;
   left: 1rem;
   z-index: 100;
+
   padding: 0.7rem 1rem;
+
   border-radius: 0.75rem;
+
   background: var(--color-text);
   color: #ffffff;
+
   font-weight: 700;
   text-decoration: none;
+
   transition: top 0.18s ease;
 }
 
@@ -119,12 +146,15 @@ body {
   padding: 0 clamp(1rem, 4vw, 2.5rem);
 }
 
+
 /* 3. Header and hero ------------------------------------------------------ */
+
 .site-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
+
   padding: 1.5rem 0;
 }
 
@@ -132,8 +162,10 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 0.8rem;
+
   color: inherit;
   text-decoration: none;
+
   border-radius: 1rem;
 }
 
@@ -146,15 +178,20 @@ body {
   display: grid;
   place-items: center;
   flex-shrink: 0;
+
   width: 2.9rem;
   height: 2.9rem;
+
   border-radius: 0.95rem;
+
   background: var(--gradient-brand);
   color: #ffffff;
+
   font-family: var(--font-mono);
   font-size: 0.9rem;
   font-weight: 700;
   letter-spacing: -0.04em;
+
   box-shadow: 0 10px 20px -10px rgba(79, 70, 229, 0.75);
 }
 
@@ -182,11 +219,15 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 0.55rem;
+
   padding: 0.5rem 0.9rem;
+
   border: 1px solid var(--color-border);
   border-radius: 999px;
+
   background: rgba(255, 255, 255, 0.75);
   color: #3d4b66;
+
   font-size: 0.82rem;
   font-weight: 600;
   white-space: nowrap;
@@ -195,8 +236,11 @@ body {
 .status-dot {
   width: 0.5rem;
   height: 0.5rem;
+
   border-radius: 50%;
+
   background: var(--gradient-brand);
+
   box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.12);
 }
 
@@ -204,7 +248,6 @@ body {
   padding-bottom: 1rem;
 }
 
-/* The skip link moves focus here; no visible outline is needed on a landmark. */
 .main-content:focus {
   outline: none;
 }
@@ -213,8 +256,10 @@ body {
   display: flex;
   flex-direction: column;
   align-items: center;
+
   max-width: 54rem;
   margin: 1.5rem auto 2.5rem;
+
   text-align: center;
 }
 
@@ -222,12 +267,16 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 0.55rem;
+
   margin: 0 0 1.15rem;
   padding: 0.4rem 0.9rem;
+
   border: 1px solid #dbe3f6;
   border-radius: 999px;
+
   background: rgba(255, 255, 255, 0.8);
   color: var(--color-blue-dark);
+
   font-size: 0.76rem;
   font-weight: 800;
   letter-spacing: 0.08em;
@@ -237,33 +286,43 @@ body {
 .eyebrow-dot {
   width: 0.45rem;
   height: 0.45rem;
+
   border-radius: 50%;
+
   background: var(--gradient-brand);
 }
 
 .hero h1 {
   margin: 0;
+
   font-size: clamp(2.25rem, 4.5vw, 3.65rem);
   font-weight: 800;
   line-height: 1.08;
   letter-spacing: -0.045em;
+
   color: #111a33;
   text-wrap: balance;
 }
 
 .gradient-text {
   background: var(--gradient-brand);
+
   -webkit-background-clip: text;
   background-clip: text;
+
   color: transparent;
 }
 
 .hero-description {
   max-width: 42rem;
+
   margin: 1.15rem auto 1.4rem;
+
   color: var(--color-text-muted);
+
   font-size: clamp(1rem, 1.3vw, 1.1rem);
   line-height: 1.7;
+
   text-wrap: pretty;
 }
 
@@ -271,11 +330,16 @@ body {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
+
   gap: 0.65rem 1.35rem;
+
   margin: 0;
   padding: 0;
+
   list-style: none;
+
   color: #34425e;
+
   font-size: 0.9rem;
   font-weight: 600;
 }
@@ -288,17 +352,27 @@ body {
 
 .hero-highlights svg {
   flex-shrink: 0;
+
   width: 1.05rem;
   height: 1.05rem;
+
   color: var(--color-blue);
 }
 
+
 /* 4. Form card ------------------------------------------------------------ */
+
 .workspace {
   display: grid;
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+
+  grid-template-columns:
+    minmax(0, 0.9fr)
+    minmax(0, 1.1fr);
+
   align-items: start;
+
   gap: clamp(1.25rem, 2.5vw, 2rem);
+
   max-width: 1140px;
   margin: 0 auto;
 }
@@ -310,7 +384,9 @@ body {
 .card {
   border: 1px solid rgba(214, 223, 241, 0.9);
   border-radius: var(--radius-card);
+
   background: var(--color-surface);
+
   box-shadow: var(--shadow-card);
 }
 
@@ -324,7 +400,9 @@ body {
 
 .step-label {
   margin: 0 0 0.5rem;
+
   color: var(--color-blue-dark);
+
   font-size: 0.74rem;
   font-weight: 800;
   letter-spacing: 0.1em;
@@ -334,15 +412,18 @@ body {
 .card-header h2,
 .result-top h2 {
   margin: 0;
+
   font-size: clamp(1.35rem, 2vw, 1.6rem);
   font-weight: 800;
   line-height: 1.25;
   letter-spacing: -0.025em;
+
   color: #15203b;
 }
 
 .card-header p:last-child {
   margin: 0.45rem 0 0;
+
   color: var(--color-text-muted);
   font-size: 0.95rem;
 }
@@ -356,13 +437,17 @@ body {
   align-items: baseline;
   justify-content: space-between;
   gap: 1rem;
+
   margin-bottom: 0.5rem;
 }
 
 .field-label {
   display: inline-block;
+
   margin-bottom: 0.5rem;
+
   color: #24314f;
+
   font-size: 0.9rem;
   font-weight: 700;
 }
@@ -373,8 +458,10 @@ body {
 
 .character-count {
   color: #5f6e87;
+
   font-size: 0.78rem;
   font-weight: 600;
+
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
@@ -386,44 +473,62 @@ body {
 .select-input,
 .textarea-input {
   width: 100%;
+
   border: 1px solid var(--color-border-strong);
   border-radius: var(--radius-control);
+
   background: #fbfcff;
   color: var(--color-text);
+
   font-family: inherit;
   font-size: 1rem;
-  transition: border-color 0.18s ease, box-shadow 0.18s ease,
+
+  transition:
+    border-color 0.18s ease,
+    box-shadow 0.18s ease,
     background-color 0.18s ease;
 }
 
 .select-input {
-  -webkit-appearance: none;
   appearance: none;
+  -webkit-appearance: none;
+
   height: 3.25rem;
+
   padding: 0 2.9rem 0 1rem;
+
   font-weight: 600;
   line-height: 1.4;
+
   cursor: pointer;
 }
 
 .select-chevron {
   position: absolute;
+
   top: 50%;
   right: 1rem;
+
   width: 1.15rem;
   height: 1.15rem;
+
   color: var(--color-text-muted);
+
   transform: translateY(-50%);
   pointer-events: none;
 }
 
 .textarea-input {
   display: block;
+
   min-height: 13.5rem;
+
   padding: 1rem 1.05rem;
+
   font-family: var(--font-mono);
   font-size: 0.95rem;
   line-height: 1.65;
+
   resize: vertical;
   tab-size: 4;
 }
@@ -441,8 +546,11 @@ body {
 .select-input:focus-visible,
 .textarea-input:focus-visible {
   outline: none;
+
   border-color: var(--color-blue);
+
   background: #ffffff;
+
   box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.16);
 }
 
@@ -453,12 +561,15 @@ body {
 
 .textarea-input[aria-invalid="true"]:focus-visible {
   border-color: var(--color-error);
+
   box-shadow: 0 0 0 4px rgba(180, 35, 24, 0.14);
 }
 
 .field-hint {
   margin: 0.55rem 0 0;
+
   color: #5b6982;
+
   font-size: 0.82rem;
   line-height: 1.55;
 }
@@ -466,10 +577,13 @@ body {
 .form-message {
   margin: 0 0 1rem;
   padding: 0.8rem 0.95rem;
+
   border: 1px solid var(--color-error-border);
   border-radius: 0.9rem;
+
   background: var(--color-error-soft);
   color: var(--color-error);
+
   font-size: 0.88rem;
   font-weight: 600;
   line-height: 1.5;
@@ -480,35 +594,51 @@ body {
   align-items: center;
   justify-content: center;
   gap: 0.65rem;
+
   width: 100%;
   min-height: 3.35rem;
+
   padding: 0.9rem 1.25rem;
+
   border: 0;
   border-radius: 1rem;
+
   background: var(--gradient-brand);
   color: #ffffff;
+
   font-family: inherit;
   font-size: 1rem;
   font-weight: 800;
   letter-spacing: -0.01em;
+
   cursor: pointer;
+
   box-shadow: var(--shadow-button);
-  transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease,
+    filter 0.18s ease;
 }
 
 .primary-button svg {
   width: 1.15rem;
   height: 1.15rem;
+
   transition: transform 0.18s ease;
 }
 
 .button-spinner {
   flex-shrink: 0;
+
   width: 1.1rem;
   height: 1.1rem;
+
   border: 2.5px solid rgba(255, 255, 255, 0.38);
   border-top-color: #ffffff;
+
   border-radius: 50%;
+
   animation: button-spin 0.75s linear infinite;
 }
 
@@ -520,7 +650,9 @@ body {
 
 .primary-button:hover {
   transform: translateY(-2px);
+
   filter: saturate(1.08);
+
   box-shadow: 0 18px 30px -14px rgba(67, 56, 202, 0.78);
 }
 
@@ -528,8 +660,11 @@ body {
 .primary-button:disabled:hover {
   transform: none;
   filter: none;
+
   opacity: 0.88;
+
   cursor: progress;
+
   box-shadow: 0 10px 20px -14px rgba(67, 56, 202, 0.55);
 }
 
@@ -539,6 +674,7 @@ body {
 
 .primary-button:active {
   transform: translateY(0);
+
   box-shadow: 0 8px 16px -10px rgba(67, 56, 202, 0.65);
 }
 
@@ -551,24 +687,34 @@ body {
   display: flex;
   align-items: flex-start;
   gap: 0.55rem;
+
   margin: 1rem 0 0;
+
   color: #5b6982;
+
   font-size: 0.8rem;
   line-height: 1.55;
 }
 
 .privacy-note svg {
   flex-shrink: 0;
+
   width: 1rem;
   height: 1rem;
+
   margin-top: 0.18rem;
+
   color: var(--color-purple);
 }
 
+
 /* 5. Result card ---------------------------------------------------------- */
+
 .result-card {
   padding: clamp(1.35rem, 3vw, 2rem);
+
   background: linear-gradient(180deg, #ffffff 0%, #fcfcff 100%);
+
   scroll-margin-top: 1rem;
 }
 
@@ -586,6 +732,7 @@ body {
   align-items: flex-start;
   justify-content: space-between;
   gap: 1rem;
+
   margin-bottom: 1rem;
 }
 
@@ -593,14 +740,19 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
+
   flex-shrink: 0;
+
   padding: 0.4rem 0.75rem;
+
   border: 1px solid transparent;
   border-radius: 999px;
+
   font-size: 0.72rem;
   font-weight: 800;
   letter-spacing: 0.05em;
   line-height: 1.4;
+
   text-transform: uppercase;
   white-space: nowrap;
 }
@@ -610,10 +762,10 @@ body {
   height: 0.95rem;
 }
 
-/* Amber is used while the panel is only a preview or an answer is unknown. */
 .result-badge--preview,
 .result-badge--fallback {
   border-color: var(--color-preview-border);
+
   background: var(--color-preview-bg);
   color: var(--color-preview-text);
 }
@@ -623,9 +775,9 @@ body {
   color: var(--color-preview-icon);
 }
 
-/* Blue marks a real answer found by the rule-based engine. */
 .result-badge--matched {
   border-color: #bfd4fb;
+
   background: #eef4ff;
   color: #1e40af;
 }
@@ -638,21 +790,28 @@ body {
   display: flex;
   align-items: flex-start;
   gap: 0.65rem;
+
   margin: 0 0 1.25rem;
   padding: 0.85rem 0.95rem;
+
   border: 1px solid var(--color-preview-border);
   border-radius: 1rem;
+
   background: var(--color-preview-bg);
   color: var(--color-preview-text);
+
   font-size: 0.86rem;
   line-height: 1.55;
 }
 
 .preview-notice svg {
   flex-shrink: 0;
+
   width: 1.1rem;
   height: 1.1rem;
+
   margin-top: 0.16rem;
+
   color: var(--color-preview-icon);
 }
 
@@ -675,11 +834,15 @@ body {
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
+
   gap: 0.85rem;
+
   margin-bottom: 0.15rem;
   padding: 1rem 1.1rem;
+
   border: 1px solid #dfe6f8;
   border-radius: 1.1rem;
+
   background: linear-gradient(
     135deg,
     rgba(37, 99, 235, 0.07),
@@ -689,40 +852,53 @@ body {
 
 .summary-label {
   margin: 0 0 0.15rem;
+
   color: #586784;
+
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.08em;
+
   text-transform: uppercase;
 }
 
 .error-title {
   margin: 0;
+
   color: #17203a;
+
   font-size: clamp(1.3rem, 2vw, 1.6rem);
   font-weight: 800;
   line-height: 1.3;
   letter-spacing: -0.025em;
+
   overflow-wrap: anywhere;
 }
 
 .language-pill {
   display: inline-flex;
   align-items: center;
+
   padding: 0.38rem 0.8rem;
+
   border: 1px solid #d5dff4;
   border-radius: 999px;
+
   background: #ffffff;
   color: #334766;
+
   font-size: 0.78rem;
   font-weight: 700;
   line-height: 1.4;
+
   white-space: nowrap;
+
   box-shadow: 0 2px 6px rgba(23, 32, 58, 0.05);
 }
 
 .result-section {
   padding: 1.05rem 1.1rem 1.1rem;
+
   border: 1px solid transparent;
   border-radius: 1.1rem;
 }
@@ -741,12 +917,15 @@ body {
   display: flex;
   align-items: center;
   gap: 0.6rem;
+
   margin-bottom: 0.65rem;
 }
 
 .section-heading h3 {
   margin: 0;
+
   color: #1a2743;
+
   font-size: 1rem;
   font-weight: 800;
   line-height: 1.35;
@@ -757,8 +936,10 @@ body {
   display: grid;
   place-items: center;
   flex-shrink: 0;
+
   width: 1.95rem;
   height: 1.95rem;
+
   border-radius: 0.65rem;
 }
 
@@ -779,18 +960,24 @@ body {
 
 .section-text {
   margin: 0;
+
   color: #37455f;
+
   font-size: 0.94rem;
   line-height: 1.7;
+
   overflow-wrap: anywhere;
 }
 
 .result-list {
   display: grid;
   gap: 0.45rem;
+
   margin: 0;
   padding-left: 1.15rem;
+
   color: #37455f;
+
   font-size: 0.93rem;
   line-height: 1.65;
 }
@@ -813,12 +1000,179 @@ body {
   font-weight: 800;
 }
 
-/* 6. Footer and responsive rules ----------------------------------------- */
+
+/* 6. Gemini AI Explanation - Enhanced UI ---------------------------------- */
+
+.ai-explanation-card {
+  margin-top: 24px;
+  padding: 24px;
+
+  border: 1px solid #c4b5fd;
+  border-radius: 18px;
+
+  background: linear-gradient(
+    135deg,
+    #f5f3ff 0%,
+    #eff6ff 100%
+  );
+
+  box-shadow:
+    0 10px 25px rgba(109, 40, 217, 0.07),
+    0 2px 6px rgba(37, 99, 235, 0.04);
+
+  animation: aiFadeIn 0.4s ease;
+}
+
+.ai-explanation-heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  margin: 0 0 8px;
+
+  color: #6d28d9;
+
+  font-size: 1.15rem;
+  font-weight: 800;
+  line-height: 1.4;
+}
+
+.ai-explanation-subtitle {
+  margin: 0 0 18px;
+
+  color: #64748b;
+
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.ai-explanation-content {
+  color: #334155;
+
+  font-size: 0.94rem;
+  line-height: 1.85;
+
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* Future support for formatted AI content. */
+
+.ai-explanation-content strong {
+  color: #4c1d95;
+  font-weight: 800;
+}
+
+.ai-explanation-content code {
+  padding: 3px 6px;
+
+  border-radius: 5px;
+
+  background: #e9e3ff;
+  color: #5b21b6;
+
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+}
+
+.ai-explanation-content pre {
+  overflow-x: auto;
+
+  margin: 14px 0;
+  padding: 16px;
+
+  border: 1px solid #ddd6fe;
+  border-radius: 10px;
+
+  background: #1e1b4b;
+  color: #f5f3ff;
+
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+  line-height: 1.65;
+}
+
+.ai-explanation-content pre code {
+  padding: 0;
+
+  background: transparent;
+  color: inherit;
+
+  font-size: inherit;
+}
+
+.ai-explanation-content ul,
+.ai-explanation-content ol {
+  padding-left: 1.5rem;
+  margin: 12px 0;
+}
+
+.ai-explanation-content li {
+  margin-bottom: 6px;
+  padding-left: 3px;
+}
+
+.ai-explanation-content h2,
+.ai-explanation-content h3,
+.ai-explanation-content h4 {
+  margin: 18px 0 8px;
+
+  color: #4c1d95;
+
+  font-weight: 800;
+  line-height: 1.4;
+}
+
+.ai-explanation-content h2 {
+  font-size: 1.2rem;
+}
+
+.ai-explanation-content h3 {
+  font-size: 1.08rem;
+}
+
+.ai-explanation-content h4 {
+  font-size: 1rem;
+}
+
+.ai-explanation-content p {
+  margin: 0 0 12px;
+}
+
+.ai-explanation-content blockquote {
+  margin: 14px 0;
+  padding: 10px 15px;
+
+  border-left: 4px solid #8b5cf6;
+  border-radius: 0 8px 8px 0;
+
+  background: rgba(255, 255, 255, 0.65);
+  color: #475569;
+}
+
+@keyframes aiFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+/* 7. Footer and responsive rules ------------------------------------------ */
+
 .site-footer {
   margin-top: 2.5rem;
   padding: 1.25rem 0 2rem;
+
   border-top: 1px solid rgba(201, 212, 233, 0.7);
+
   color: #5b6982;
+
   font-size: 0.84rem;
   text-align: center;
 }
@@ -826,6 +1180,9 @@ body {
 .site-footer p {
   margin: 0;
 }
+
+
+/* Tablet */
 
 @media (max-width: 960px) {
   .workspace {
@@ -838,6 +1195,9 @@ body {
     margin-bottom: 2rem;
   }
 }
+
+
+/* Mobile */
 
 @media (max-width: 600px) {
   .page-shell {
@@ -897,10 +1257,26 @@ body {
     align-items: flex-start;
   }
 
+  .ai-explanation-card {
+    padding: 17px;
+    border-radius: 14px;
+  }
+
+  .ai-explanation-heading {
+    font-size: 1.05rem;
+  }
+
+  .ai-explanation-content {
+    font-size: 0.9rem;
+  }
+
   .site-footer {
     margin-top: 1.75rem;
   }
 }
+
+
+/* Small mobile screens */
 
 @media (max-width: 380px) {
   .brand-mark {
@@ -924,9 +1300,15 @@ body {
   .result-section {
     padding: 0.95rem;
   }
+
+  .ai-explanation-card {
+    padding: 14px;
+  }
 }
 
-/* Respect visitors who prefer less movement on screen. */
+
+/* 8. Accessibility and reduced motion ------------------------------------- */
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
